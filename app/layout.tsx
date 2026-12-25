@@ -18,6 +18,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <AuthProvider>
             <ToasterProvider />
             {children}
+            <footer className="space-x-4 p-4 text-center">
+              <a className="underline" href="https://abdallaeldoumani.com">Made by Abdalla Eldoumani</a>
+              <a className="underline" href="https://github.com/Abdalla-Eldoumani/Inventory-Manager">Source</a>
+            </footer>
           </AuthProvider>
         </body>
       </html>
