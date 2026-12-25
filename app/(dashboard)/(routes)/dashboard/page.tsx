@@ -2,12 +2,11 @@
 
 import DashboardSkeleton from '@/components/dashboard-skeleton';
 import { toast } from 'react-hot-toast';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import DashboardHeader from '@/components/dashboard-header';
 import RecipeModal from '@/components/recipe-modal';
 import SearchBar from '@/components/search-bar';
 import AddItemForm from '@/components/add-item';
-import AddItemCamera from '@/components/add-item-camera';
 import InventoryList from '@/components/inventory-list';
 import { useAuth } from '@/context/AuthContext';
 import EditItemForm from '@/components/edit-item';
@@ -21,9 +20,7 @@ const Dashboard: React.FC = () => {
   const [isRecipeModalOpen, setRecipeModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [items, setItems] = useState<Array<{ id: string, name: string, quantity: number }>>([]);
-  const [isFormVisible, setFormVisible] = useState(true);
   const [editItemData, setEditItemData] = useState<{ id: string, name: string, quantity: number } | null>(null);
-  const cameraRef = useRef<{ stopCamera: () => void } | null>(null);
 
   useEffect(() => {
     if (user) {
@@ -85,13 +82,6 @@ const Dashboard: React.FC = () => {
     setEditItemData({ id, name, quantity });
   };
 
-  const toggleFormVisibility = (visible: boolean) => {
-    if (!visible && cameraRef.current) {
-      cameraRef.current.stopCamera();
-    }
-    setFormVisible(visible);
-  };
-
   const ingredients = items.map(item => item.name);
 
   return (
@@ -101,11 +91,7 @@ const Dashboard: React.FC = () => {
         <RecipeModal isOpen={isRecipeModalOpen} onClose={() => setRecipeModalOpen(false)} ingredients={ingredients} />
         <div className="p-4">
           <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
-          <div className="flex space-x-4 mb-4">
-            <button className={`btn-secondary ${isFormVisible ? 'bg-blue-500' : ''}`} onClick={() => toggleFormVisibility(true)}>Add Using Form</button>
-            <button className={`btn-secondary ${!isFormVisible ? 'bg-blue-500' : ''}`} onClick={() => toggleFormVisibility(false)}>Add Using Camera</button>
-          </div>
-          {isFormVisible ? <AddItemForm addItem={addItem} /> : <AddItemCamera addItem={addItem} ref={cameraRef} />}
+          <AddItemForm addItem={addItem} />
           <InventoryList items={items} editItem={startEditingItem} removeItem={removeItem} searchQuery={searchQuery} />
           {editItemData && (
             <div className="mt-4">
